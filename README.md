@@ -1,82 +1,108 @@
-# GeoPulse-Hyper-Local-Retail-Mobility-Analytics
+\# GeoPulse: Hyper-Local Retail Mobility Analytics
 
-GeoPulse: Hyper-Local Retail Mobility Analytics – A Data Analytics project focused on geographical retail patterns, customer mobility, location analysis, and interactive dashboards.
 
-# Project Overview
 
-GeoPulse is a Data Analytics project focused on understanding geographical retail patterns, customer mobility, and location-based business opportunities.
+GeoPulse measures how foot traffic flows through a city by the hour, and how much a new store would cannibalize an existing one. It turns 3 million anonymized mobile pings into hourly footfall maps and store-overlap metrics.
 
-The project aims to collect, clean, analyze, and visualize data to identify retail trends, geographical patterns, and actionable business insights.
+
 
 \*\*Live dashboard:\*\* https://arju109.github.io/geopulse/
 
-# Project Objectives
 
-A.Collect and understand relevant datasets.
 
-B.Clean and validate data using Python.
+\## Pipeline
 
-C.Perform Exploratory Data Analysis (EDA).
+```
 
-D.Analyze geographical and retail activity patterns.
+Python generator -> Parquet pings
 
-E.Identify trends, hotspots, and business opportunities.
+&#x20;  |-> Apache Sedona / PySpark: 500 m catchments, spatial join, scale audit
 
-F.Create meaningful data visualizations.
+&#x20;  |-> Snowflake (GEOGRAPHY) -> dbt models -> H3 hexagon dashboard
 
-G.Develop an interactive Power BI dashboard.
+Airflow DAG: Spark -> load -> dbt run -> dbt test (daily)
 
-H.Present actionable business insights.
+```
 
-# Technologies \& Tools
 
-Python
 
-Pandas
+\## Key results
 
-NumPy
+\- Scale audit: 3,000,000 pings processed with a 2 GB driver limit, 594,855 catchment intersections, about 7 s, no out-of-memory errors.
 
-Matplotlib
+\- Morning (7-9) and evening (16-18) peaks confirmed by dbt tests.
 
-Seaborn
+\- Cannibalization: 69.8% of Store A's devices also visit Store B (63.8% during the morning commute).
 
-GeoPandas
 
-Folium
 
-Power BI
+\## Status
 
-Google Colab
+| Module | Status |
 
-GitHub
+|---|---|
 
-# Upcoming Tasks
+| Data generation | Done |
 
-a- Data collection and validation.
+| Sedona spatial job and audit | Done (docs/spatial\_audit.md) |
 
-b- Data cleaning and preprocessing.
+| Snowflake load | Done |
 
-c- Exploratory Data Analysis (EDA).
+| dbt models and tests | Done (docs/dbt\_integrity\_check.md) |
 
-d- Geographical and retail mobility analysis.
+| H3 hexagon dashboard | Done (live site above) |
 
-e- Data visualization and dashboard development.
+| Airflow DAG | Written (airflow/dags/geopulse\_daily.py), run in Codespaces |
 
-f- Business insights and recommendations.
 
-g- Final project report and presentation.
 
-# Expected Deliverables
+\## Folder map
 
-Source Code
+| Folder | Contents |
 
-Project Documentation
+|---|---|
 
-Project Report
+| `data\_generation/` | Mock mobility data generator |
 
-PowerPoint Presentation
+| `spark\_sedona/` | Sedona and PySpark jobs, tests, sample data |
 
-Model Evaluation Results
+| `snowflake/` | Table DDL and loader |
 
-Final Project Demonstration
+| `dbt\_project/` | dbt models and tests |
+
+| `airflow/dags/` | Daily pipeline DAG |
+
+| `dashboard/` | Dashboard data exports |
+
+| `docs/` | Setup guide, architecture, audit report, demo script |
+
+| `index.html` | Dashboard website (GitHub Pages) |
+
+
+
+\## Tools
+
+Python, PySpark 3.5, Apache Sedona 1.6, Snowflake, dbt, H3, deck.gl, Airflow, GitHub Pages.
+
+
+
+\## Getting started
+
+See \[docs/setup\_guide.md](docs/setup\_guide.md) and \[docs/architecture.md](docs/architecture.md).
+
+
+
+\## Deliverables
+
+Source code, documentation, project report, presentation and final demonstration.
+
+
+
+\## Rules for contributors
+
+1\. Never commit directly to `main`; use a branch and a Pull Request.
+
+2\. Never commit credentials. Copy `.env.example` to `.env` locally.
+
+3\. Commit small and often.
 
