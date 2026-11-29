@@ -52,9 +52,7 @@ Airflow DAG: Spark -> load -> dbt run -> dbt test (daily)
 
 | H3 hexagon dashboard | Done (live site above) |
 
-| Airflow DAG | Written (airflow/dags/geopulse\_daily.py), run in Codespaces |
-
-
+| Airflow DAG | Written (airflow/dags/geopulse_daily.py); same steps run end to end with airflow/run_pipeline.py |
 
 \## Folder map
 
