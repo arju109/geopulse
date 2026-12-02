@@ -39,3 +39,4 @@ Latitude and longitude are in degrees, so a 500 m buffer needs a metric CRS. Sed
 - Scale audit: 3,000,000 pings, 594,855 intersections at both 2g and 4g driver memory, about 7 s, no out-of-memory errors.
 - dbt tests: not-null, accepted values, and a singular test that peak hours exceed off-peak by 1.5x.
 - Engine reconciliation (3M pings): Sedona and Snowflake `ST_DWITHIN` catchment counts differ by 0.28-0.29% per store (S1 253,668 vs 254,397; S2 228,884 vs 229,560; S3 112,303 vs 112,617). A dbt test fails above 1%.
+- Engine reconciliation (3M pings): Sedona and Snowflake `ST_DWITHIN` catchment counts differ by 0.28-0.29% per store (S1 253,668 vs 254,397; S2 228,884 vs 229,560; S3 112,303 vs 112,617). A dbt test fails above 1%.
