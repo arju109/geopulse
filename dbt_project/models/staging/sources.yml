@@ -6,3 +6,4 @@ sources:
     tables:
       - name: raw_pings
       - name: stores
+      - name: ping_store_intersections
