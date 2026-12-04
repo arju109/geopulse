@@ -1,4 +1,5 @@
 \# GeoPulse: Hyper-Local Retail Mobility Analytics
+![CI](https://github.com/arju109/geopulse/actions/workflows/ci.yml/badge.svg)
 
 
 
