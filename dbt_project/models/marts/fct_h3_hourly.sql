@@ -15,3 +15,4 @@ select
     count(*)                                             as pings
 from cells
 group by h3_cell, hour_of_day
+having count(distinct device_id) >= {{ var('k_min', 5) }}
