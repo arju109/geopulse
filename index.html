@@ -116,7 +116,7 @@ const dk=new deck.DeckGL({container:'deck',views:new deck.MapView({controller:tr
  initialViewState:{longitude:72.645,latitude:23.213,zoom:12.6,pitch:55,bearing:-15},controller:true,
  getTooltip:null,layers:layers()});
 const byId=Object.fromEntries(DATA.cand.map(c=>[c.i,c]));
-const top=DATA.cand.filter(c=>c.t).sort((a,b)=>b.n-a.n);
+const topSites=DATA.cand.filter(c=>c.t).sort((a,b)=>b.n-a.n);
 const pc=(a,b)=>(100*a/b).toFixed(0)+'%';
 function risk(c){const s=c.s/c.d;return s<DATA.r[0]?['Low','#1f9d6b']:s<DATA.r[1]?['Medium','#d9822b']:['High','#d6336c']}
 function selectSite(id,fly){sel=id;const c=byId[id];
@@ -129,7 +129,7 @@ function selectSite(id,fly){sel=id;const c=byId[id];
  document.querySelectorAll('.site').forEach(b=>b.classList.toggle('on',b.dataset.i===id));
  if(fly)dk.setProps({initialViewState:{longitude:c.lo,latitude:c.la,zoom:13.4,pitch:50,bearing:-15,transitionDuration:900,transitionInterpolator:new deck.FlyToInterpolator()}});
  render()}
-document.getElementById('rec').innerHTML=top.map((c,k)=>'<button class="site" data-i="'+c.i+'">#'+(k+1)+' · '+c.n.toLocaleString()+' new devices · '+pc(c.s,c.d)+' overlap</button>').join('');
+document.getElementById('rec').innerHTML=topSites.map((c,k)=>'<button class="site" data-i="'+c.i+'">#'+(k+1)+' · '+c.n.toLocaleString()+' new devices · '+pc(c.s,c.d)+' overlap</button>').join('');
 document.querySelectorAll('.site').forEach(b=>b.onclick=()=>selectSite(b.dataset.i,true));
 document.getElementById('arcs').onchange=e=>{showArcs=e.target.checked;render()};
 document.getElementById('sites').onchange=e=>{showSites=e.target.checked;render()};
